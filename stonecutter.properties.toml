@@ -10,7 +10,7 @@ mod.license = "MIT"
 
 # links
 mod.sources_url = "https://github.com/pajicadvance/simple-mob-buff-system"
-mod.homepage_url = "https://modrinth.com/mod/smbs"
+mod.homepage_url = "https://pajic.xyz/projects/"
 mod.issues_url = "https://github.com/pajicadvance/simple-mob-buff-system/issues"
 mod.discord_url = "https://discord.gg/5RkzS66zWb"
 
@@ -23,10 +23,10 @@ publish.env.cf.server = true
 publish.dry_run = false
 
 # loom
-loomx.loom_version = "1.18-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 # dependencies
-loader.fabric = "0.19.5"
+loader.fabric = "0.20.1"
 dep.fzzy_config.coords = "me.fzzyhmstrs:$id:$version"
 dep.fzzy_config.slug = "fzzy-config"
 dep.sodium.coords = "net.caffeinemc:$id-$loader:$version"
@@ -101,3 +101,13 @@ runtime.modmenu = "21.0.0"
 [neoforge."26.3"]
 mod.mc_compat = "[26.3, 26.4)"
 required.fzzy_config = "0.7.7+26.3+neoforge"
+
+
+["26.4"]
+mod.mc_releases = ["26.4"]
+
+[fabric."26.4"]
+mod.mc_compat = "~26.4"
+required.fabric-api = "0.169.0+26.4"
+required.fzzy_config = "0.7.7+26.4"
+runtime.modmenu = "22.0.0-beta.1"

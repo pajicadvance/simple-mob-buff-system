@@ -73,7 +73,7 @@ public class BuffHandler {
             entry.buffs().forEach((buff, maxLevel) -> {
                 if (roll(random, chanceProgress, rule.minBuffChance.get(), rule.maxBuffChance.get())) {
                     int maxAmplifier = maxLevel - 1;
-                    int amplifier = Mth.clamp(
+                    int amplifier = clampInt(
                             Math.round(levelProgress * random.nextFloat() * (float) Math.pow(maxAmplifier, levelExponent)),
                             0, maxAmplifier
                     );
@@ -128,7 +128,11 @@ public class BuffHandler {
         float high = Math.max(minDifficulty, maxDifficulty);
         float value = difficulty.getEffectiveDifficulty();
         if (high <= low) return value >= high ? 1F : 0F;
-        return Mth.clamp((value - low) / (high - low), 0F, 1F);
+        return Math.clamp((value - low) / (high - low), 0F, 1F);
+    }
+
+    private static int clampInt(int value, int min, int max) {
+        return value < min ? min : Math.min(value, max);
     }
 
     /**
@@ -152,7 +156,7 @@ public class BuffHandler {
             // Increase equipment drop chances
             if (rewards.increasedEquipmentDrops.get() && maxBuffLevel > 0 && buffLevel > 0) {
                 float multiplier = Mth.lerp(
-                        Mth.clamp((float) buffLevel / maxBuffLevel, 0F, 1F), 1F, rewards.maxEquipmentDropMultiplier.get()
+                        Math.clamp((float) buffLevel / maxBuffLevel, 0F, 1F), 1F, rewards.maxEquipmentDropMultiplier.get()
                 );
                 for (EquipmentSlot slot : EquipmentSlot.values()) {
                     mob.setDropChance(slot, getDropChanceForSlot(mob, slot) * multiplier);
